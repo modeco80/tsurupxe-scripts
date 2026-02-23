@@ -14,7 +14,3 @@
 :start
 % Menu
 <#include "menu.ipxe">
-% OS boot entries used by the menu
-<#include "os/debian.ipxe">
-<#include "os/memtest86.ipxe">
-<#include "os/winpe.ipxe">
