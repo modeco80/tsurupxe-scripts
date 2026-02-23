@@ -8,21 +8,21 @@
 	initrd ${file-protocol}://${file-host}/#1/boot/boot.sdi boot.sdi || goto error
 	initrd ${file-protocol}://${file-host}/#1/boot.wim boot.wim || goto error
 	boot || goto error
+	goto error
 >
 
 :winpe
 <#WIMBOOT_TARGET ghostpe>
-goto start
 
 :winpe_old
 <#WIMBOOT_TARGET ghostpeold>
-goto start
 
 :winpe_vista
-# probably should set next-server to file-host, since
-#	that's what the Windows PXE boot uses to looks for resources.
-#	This is hardcoded to TFTP because that's what the PXE boot
-#	wants anyways, so we have no real choice...
-chain tftp://${file-host}/Boot/pxeboot.n12 || goto error
-goto start
+% probably should set next-server to file-host, since
+%	that's what the Windows PXE boot uses to looks for resources.
+%
+%	Note that this is hardcoded to TFTP because that's what the PXE boot
+%	wants anyways, so we have no real choice but to use tftp... Sucks.
+%	I hate WDS
+	chain tftp://${file-host}/Boot/pxeboot.n12 || goto error
 

@@ -1,4 +1,3 @@
 :mt86
-kernel ${file-protocol}://${file-host}/mt86/mt86p_800_x86_64 || goto error
-boot || goto error
-goto start
+	kernel ${file-protocol}://${file-host}/mt86/mt86p_800_x86_64 || goto error
+	boot || goto error

@@ -12,12 +12,13 @@ choose --timeout ${menu-timeout} --default debian selected
 goto ${selected}
 
 :shell
-shell
+	shell
 
+% Error "handling".
 :error
-echo FUCK!!!!! There's Are Big Problems! You Need To Looking At Them!
-prompt Press The Any Key To Continuatoin...
-goto start
+	echo FUCK!!!!! There's Are Big Problems! You Need To Looking At Them!
+	prompt Press The Any Key To Continuatoin...
+	goto start
 
 % OS boot entries used by the menu
 <#include "os/debian.ipxe">
