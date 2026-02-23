@@ -1,0 +1,14 @@
+#!ipxe
+
+set menu-timeout 30000
+set submenu-timeout 30000
+set tftp-host sakura.ltsuru.net
+
+# Start of the script
+:start
+<#include "menu.ipxe">
+
+# os boot entries
+<#include "os/debian.ipxe">
+<#include "os/memtest86.ipxe">
+<#include "os/winpe.ipxe">

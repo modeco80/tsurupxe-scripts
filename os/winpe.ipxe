@@ -1,0 +1,25 @@
+:winpe
+kernel tftp://${tftp-host}/utils/wimboot pause || goto error
+# specify the boot files explicitly
+initrd tftp://${tftp-host}/ghostpe/bootmgr bootmgr  || goto error
+initrd tftp://${tftp-host}/ghostpe/boot/BCD bcd  || goto error
+initrd tftp://${tftp-host}/ghostpe/boot/boot.sdi boot.sdi || goto error
+initrd tftp://${tftp-host}/ghostpe/boot.wim boot.wim || goto error
+boot || goto error
+goto start
+
+:winpe_old
+kernel tftp://${tftp-host}/utils/wimboot pause || goto error
+# specify the boot files explicitly
+initrd tftp://${tftp-host}/ghostpeold/bootmgr bootmgr  || goto error
+initrd tftp://${tftp-host}/ghostpeold/boot/BCD bcd  || goto error
+initrd tftp://${tftp-host}/ghostpeold/boot/boot.sdi boot.sdi || goto error
+initrd tftp://${tftp-host}/ghostpeold/boot.wim boot.wim || goto error
+boot || goto error
+goto start
+
+:winpe_vista
+# probably should set next-server to tftp-host, since
+# that's what the Windows PXE boot uses tp looks for resources.
+chain tftp://${tftp-host}/Boot/pxeboot.n12 || goto error
+goto start

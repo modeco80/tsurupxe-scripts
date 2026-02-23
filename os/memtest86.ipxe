@@ -1,0 +1,4 @@
+:mt86
+kernel tftp://${tftp-host}/mt86/mt86p_800_x86_64 || goto error
+boot || goto error
+goto start

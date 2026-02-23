@@ -1,0 +1,25 @@
+# menu shit
+
+menu Fucker Google PXE Menu
+# the menu
+item --gap -- Tools And Operation System Salection Manu
+item --key d debian -- Debian Trixie Live
+item --key m mt86 -- Memtest86+ v8.00
+item --key p winpe -- Windows 7 VietNaM PE
+item --key e winpe_old -- Windows 10 Ghost PE (sucks they ripped out netextreme dont use it)
+item --key x winpe_vista -- Windows Vista SP1 PE
+item shell Shell
+item reboot Eboot Nowr
+
+choose --timeout ${menu-timeout} --default debian selected
+goto ${selected}
+
+:shell
+shell
+
+# Error handling stuff
+:error
+echo FUCK!!!!! There's Are Big Problems! You Need To Looking At Them
+prompt Press The Any Key To Continuatoin
+goto start
+
