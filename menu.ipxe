@@ -1,7 +1,5 @@
 menu Fucker Google PXE Menu
-# the menu
 item --gap Tools And Operation System Salection Manu
-# items
 item --key d debian Debian Trixie Live
 item --key m mt86 Memtest86+ v8.00
 item --key p winpe Windows 7 VietNaM PE
@@ -16,8 +14,7 @@ goto ${selected}
 :shell
 shell
 
-# Error handler
 :error
-echo FUCK!!!!! There's Are Big Problems! You Need To Looking At Them
-prompt Press The Any Key To Continuatoin
+echo FUCK!!!!! There's Are Big Problems! You Need To Looking At Them!
+prompt Press The Any Key To Continuatoin...
 goto start

@@ -1,9 +1,7 @@
-# The default menu timeouts.
+% The default menu timeouts.
 set menu-timeout 30000
 set submenu-timeout 30000
-
-# The protocol to use for files.
+% The protocol to use for files.
 set file-protocol http
-
-# The name/ip of the host to use for files.
+% The name/ip of the host to use for files.
 set file-host sakura.ltsuru.net

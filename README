@@ -1,0 +1,5 @@
+This is the ipxe bootscript I use to pxe boot my machines with a menu.
+
+This script is actually made up of several fragments of ipxe files, turned into one
+with gpp. gpp is a little cursed (I'm not using a custom mode, just HTML with a #mode comment
+to add a special comment not emitted in the .ipxe file), but I don't hate it.

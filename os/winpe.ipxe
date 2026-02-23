@@ -1,27 +1,28 @@
-# The WinPE boot entries are all in one file for simplicity's sake.
+% This macro defines a WinPE target which boots via the
+% Etherboot Wimboot program. This is much more flexible then
+% the WDS PXE loader, since it can load from any protocol iPXE supports.
+<#define WIMBOOT_TARGET|
+	kernel ${file-protocol}://${file-host}/#1/wimboot || goto error
+	initrd ${file-protocol}://${file-host}/#1/bootmgr bootmgr || goto error
+	initrd ${file-protocol}://${file-host}/#1/boot/BCD bcd || goto error
+	initrd ${file-protocol}://${file-host}/#1/boot/boot.sdi boot.sdi || goto error
+	initrd ${file-protocol}://${file-host}/#1/boot.wim boot.wim || goto error
+	boot || goto error
+>
 
 :winpe
-kernel ${file-protocol}://${file-host}/utils/wimboot pause || goto error
-initrd ${file-protocol}://${file-host}/ghostpe/bootmgr bootmgr  || goto error
-initrd ${file-protocol}://${file-host}/ghostpe/boot/BCD bcd  || goto error
-initrd ${file-protocol}://${file-host}/ghostpe/boot/boot.sdi boot.sdi || goto error
-initrd ${file-protocol}://${file-host}/ghostpe/boot.wim boot.wim || goto error
-boot || goto error
+<#WIMBOOT_TARGET ghostpe>
 goto start
 
 :winpe_old
-kernel ${file-protocol}://${file-host}/utils/wimboot pause || goto error
-initrd ${file-protocol}://${file-host}/ghostpeold/bootmgr bootmgr  || goto error
-initrd ${file-protocol}://${file-host}/ghostpeold/boot/BCD bcd  || goto error
-initrd ${file-protocol}://${file-host}/ghostpeold/boot/boot.sdi boot.sdi || goto error
-initrd ${file-protocol}://${file-host}/ghostpeold/boot.wim boot.wim || goto error
-boot || goto error
+<#WIMBOOT_TARGET ghostpeold>
 goto start
 
 :winpe_vista
 # probably should set next-server to file-host, since
-# that's what the Windows PXE boot uses to looks for resources.
-# This is hardcoded to TFTP because that's what the PXE boot
-# wants anyways, so we have no real choice.
+#	that's what the Windows PXE boot uses to looks for resources.
+#	This is hardcoded to TFTP because that's what the PXE boot
+#	wants anyways, so we have no real choice...
 chain tftp://${file-host}/Boot/pxeboot.n12 || goto error
 goto start
+

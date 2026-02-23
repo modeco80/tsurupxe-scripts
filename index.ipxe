@@ -1,16 +1,20 @@
 #!ipxe
 
+<#mode comment|"%" "\n">
+% The above mode command defines a special comment
+% which will not emit in the final .ipxe file.
+
 # iPXE boot script
 # This script is preprocessed. Modifying it
 # will risk losing all changes.
 
+% Configuration
 <#include "config.ipxe">
 
 :start
-# The menu
+% Menu
 <#include "menu.ipxe">
-
-# OS boot entries used by the menu
+% OS boot entries used by the menu
 <#include "os/debian.ipxe">
 <#include "os/memtest86.ipxe">
 <#include "os/winpe.ipxe">
