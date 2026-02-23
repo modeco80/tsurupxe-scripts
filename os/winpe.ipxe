@@ -1,25 +1,27 @@
+# The WinPE boot entries are all in one file for simplicity's sake.
+
 :winpe
-kernel tftp://${tftp-host}/utils/wimboot pause || goto error
-# specify the boot files explicitly
-initrd tftp://${tftp-host}/ghostpe/bootmgr bootmgr  || goto error
-initrd tftp://${tftp-host}/ghostpe/boot/BCD bcd  || goto error
-initrd tftp://${tftp-host}/ghostpe/boot/boot.sdi boot.sdi || goto error
-initrd tftp://${tftp-host}/ghostpe/boot.wim boot.wim || goto error
+kernel ${file-protocol}://${file-host}/utils/wimboot pause || goto error
+initrd ${file-protocol}://${file-host}/ghostpe/bootmgr bootmgr  || goto error
+initrd ${file-protocol}://${file-host}/ghostpe/boot/BCD bcd  || goto error
+initrd ${file-protocol}://${file-host}/ghostpe/boot/boot.sdi boot.sdi || goto error
+initrd ${file-protocol}://${file-host}/ghostpe/boot.wim boot.wim || goto error
 boot || goto error
 goto start
 
 :winpe_old
-kernel tftp://${tftp-host}/utils/wimboot pause || goto error
-# specify the boot files explicitly
-initrd tftp://${tftp-host}/ghostpeold/bootmgr bootmgr  || goto error
-initrd tftp://${tftp-host}/ghostpeold/boot/BCD bcd  || goto error
-initrd tftp://${tftp-host}/ghostpeold/boot/boot.sdi boot.sdi || goto error
-initrd tftp://${tftp-host}/ghostpeold/boot.wim boot.wim || goto error
+kernel ${file-protocol}://${file-host}/utils/wimboot pause || goto error
+initrd ${file-protocol}://${file-host}/ghostpeold/bootmgr bootmgr  || goto error
+initrd ${file-protocol}://${file-host}/ghostpeold/boot/BCD bcd  || goto error
+initrd ${file-protocol}://${file-host}/ghostpeold/boot/boot.sdi boot.sdi || goto error
+initrd ${file-protocol}://${file-host}/ghostpeold/boot.wim boot.wim || goto error
 boot || goto error
 goto start
 
 :winpe_vista
-# probably should set next-server to tftp-host, since
-# that's what the Windows PXE boot uses tp looks for resources.
-chain tftp://${tftp-host}/Boot/pxeboot.n12 || goto error
+# probably should set next-server to file-host, since
+# that's what the Windows PXE boot uses to looks for resources.
+# This is hardcoded to TFTP because that's what the PXE boot
+# wants anyways, so we have no real choice.
+chain tftp://${file-host}/Boot/pxeboot.n12 || goto error
 goto start

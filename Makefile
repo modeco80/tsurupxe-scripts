@@ -2,19 +2,19 @@
 
 .PHONY: all clean copy
 
+DESTDIR := /mnt/hdd/tftp
+
 all: boot.ipxe
 
 clean:
-	rm boot.ipxe
+	-rm boot.ipxe
 
 copy: boot.ipxe
-	cp $< ../$<
+	cp $< $(DESTDIR)/$<
 
-boot.ipxe: index.ipxe
+# targets/dependencies
+boot.ipxe: index.ipxe config.ipxe menu.ipxe os/debian.ipxe os/memtest86.ipxe os/winpe.ipxe
 	gpp -H $< > $@
 
 
-index.ipxe: menu.ipxe \
-	os/debian.ipxe \
-	os/memtest86.ipxe \
-	os/winpe.ipxe
+

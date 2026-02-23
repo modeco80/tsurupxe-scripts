@@ -1,6 +1,6 @@
 
 :debian
-kernel tftp://${tftp-host}/debian/vmlinuz boot=live components fetch=http://${tftp-host}/debian/filesystem.squashfs || goto error
-initrd tftp://${tftp-host}/debian/initrd.img || goto error
+kernel ${file-protocol}://${file-host}/debian/vmlinuz boot=live components fetch=http://${file-host}/debian/filesystem.squashfs || goto error
+initrd ${file-protocol}://${file-host}/debian/initrd.img || goto error
 boot || goto error
 goto start

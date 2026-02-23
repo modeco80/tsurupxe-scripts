@@ -1,14 +1,16 @@
 #!ipxe
 
-set menu-timeout 30000
-set submenu-timeout 30000
-set tftp-host sakura.ltsuru.net
+# iPXE boot script
+# This script is preprocessed. Modifying it
+# will risk losing all changes.
 
-# Start of the script
+<#include "config.ipxe">
+
 :start
+# The menu
 <#include "menu.ipxe">
 
-# os boot entries
+# OS boot entries used by the menu
 <#include "os/debian.ipxe">
 <#include "os/memtest86.ipxe">
 <#include "os/winpe.ipxe">
