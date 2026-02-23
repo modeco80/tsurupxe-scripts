@@ -2,7 +2,7 @@
 % Etherboot Wimboot program. This is much more flexible then
 % the WDS PXE loader, since it can load from any protocol iPXE supports.
 <#define WIMBOOT_TARGET|
-	kernel ${file-protocol}://${file-host}/#1/wimboot || goto error
+	kernel ${file-protocol}://${file-host}/utils/wimboot || goto error
 	initrd ${file-protocol}://${file-host}/#1/bootmgr bootmgr || goto error
 	initrd ${file-protocol}://${file-host}/#1/boot/BCD bcd || goto error
 	initrd ${file-protocol}://${file-host}/#1/boot/boot.sdi boot.sdi || goto error
