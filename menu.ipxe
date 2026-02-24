@@ -1,15 +1,13 @@
-menu Fucker Google PXE Menu
-item --gap Tools And Operation System Salection Manu
-item --key d debian Debian Trixie Live
-item --key m mt86 Memtest86+ v8.00
-item --key p winpe Windows 7 VietNaM PE
-item --key e winpe_old Windows 10 Ghost PE (sucks they ripped out netextreme dont use it)
-item --key x winpe_vista Windows Vista SP1 PE
-item shell Shell
-item reboot Eboot Nowr
-
-choose --timeout ${menu-timeout} --default debian selected
-goto ${selected}
+<#define menu_default|debian>
+<#menu Fucker Google PXE Menu|Power By Fucker Google Technologies>
+	<#menuitem debian|Debian Trixie Live>
+	<#menuitem mt86|Memtest86+ v8.00>
+	<#menuitem winpe|Windows 7 VietNaM PE>
+	<#menuitem winpe_old|Windows 10 Ghost PE (sucks they ripped out netextreme dont use it)>
+	<#menuitem winpe_vista|Windows Vista SP1 PE>
+	<#menuitem shell|Shell>
+	<#menuitem reboot|Eboot Nowr>
+<#endmenu>
 
 :shell
 	shell
@@ -20,7 +18,7 @@ goto ${selected}
 	prompt Press The Any Key To Continuatoin...
 	goto start
 
-% OS boot entries used by the menu
+% OS boot labels which are used by the menu
 <#include "os/debian.ipxe">
 <#include "os/memtest86.ipxe">
 <#include "os/winpe.ipxe">

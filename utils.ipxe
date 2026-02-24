@@ -1,0 +1,27 @@
+% iPXE utilities
+
+% This macro wraps a single ipxe command line statement
+% to automatically call a error label upon the command possibly failing.
+% I think it might be possible to write a macro which actually
+% goes multi-line and wraps a set of statements, which IMO is cleaner,
+% but for now, this works.
+<#define wrapcmd|#1 || goto error>
+
+% == MENU UTILITIES ==
+
+% Begins a menu.
+<#define menu|
+	menu #1
+	item --gap #2
+>
+
+% Defines a menu item. The first argument is the label to go to,
+% and the second argument is the name of the choice itself.
+<#define menuitem|item #1 #2>
+
+% Ends the menu declaration by wiring up the required machinery
+% to make the menu selection/label logic actually work.
+<#define endmenu|
+	choose --timeout ${menu-timeout} --default <#menu_default> selected-item
+	goto ${selected-item}
+>

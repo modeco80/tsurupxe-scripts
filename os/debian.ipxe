@@ -1,4 +1,4 @@
 :debian
-	kernel ${file-protocol}://${file-host}/debian/vmlinuz boot=live components fetch=http://${file-host}/debian/filesystem.squashfs || goto error
-	initrd ${file-protocol}://${file-host}/debian/initrd.img || goto error
-	boot || goto error
+	<#wrapcmd kernel ${file-protocol}://${file-host}/debian/vmlinuz boot=live components fetch=http://${file-host}/debian/filesystem.squashfs>
+	<#wrapcmd initrd ${file-protocol}://${file-host}/debian/initrd.img>
+	<#wrapcmd boot>

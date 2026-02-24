@@ -1,15 +1,17 @@
 #!ipxe
-
 <#mode comment|"%" "\n">
 % The above mode command defines a special comment
 % which will not emit in the final .ipxe file.
 
 # iPXE boot script
-# This script is preprocessed. Modifying it
-# will risk losing all changes.
+# This script is generated/preprocessed. Modifying it
+# will risk losing all changes made to it.
 
 % Configuration
 <#include "config.ipxe">
+
+% Base utilities
+<#include "utils.ipxe">
 
 :start
 % Menu

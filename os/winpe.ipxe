@@ -1,21 +1,21 @@
 % This macro defines a WinPE target which boots via the
 % Etherboot Wimboot program. This is much more flexible then
 % the WDS PXE loader, since it can load from any protocol iPXE supports.
-<#define WIMBOOT_TARGET|
-	kernel ${file-protocol}://${file-host}/utils/wimboot || goto error
-	initrd ${file-protocol}://${file-host}/#1/bootmgr bootmgr || goto error
-	initrd ${file-protocol}://${file-host}/#1/boot/BCD bcd || goto error
-	initrd ${file-protocol}://${file-host}/#1/boot/boot.sdi boot.sdi || goto error
-	initrd ${file-protocol}://${file-host}/#1/boot.wim boot.wim || goto error
-	boot || goto error
+<#define winpe_wimboot_target|
+	<#wrapcmd kernel ${file-protocol}://${file-host}/utils/wimboot>
+	<#wrapcmd initrd ${file-protocol}://${file-host}/#1/bootmgr bootmgr>
+	<#wrapcmd initrd ${file-protocol}://${file-host}/#1/boot/BCD bcd>
+	<#wrapcmd initrd ${file-protocol}://${file-host}/#1/boot/boot.sdi boot.sdi>
+	<#wrapcmd initrd ${file-protocol}://${file-host}/#1/boot.wim boot.wim>
+	<#wrapcmd boot>
 	goto error
 >
 
 :winpe
-<#WIMBOOT_TARGET ghostpe>
+<#winpe_wimboot_target ghostpe>
 
 :winpe_old
-<#WIMBOOT_TARGET ghostpeold>
+<#winpe_wimboot_target ghostpeold>
 
 :winpe_vista
 % probably should set next-server to file-host, since
@@ -24,5 +24,5 @@
 %	Note that this is hardcoded to TFTP because that's what the PXE boot
 %	wants anyways, so we have no real choice but to use tftp... Sucks.
 %	I hate WDS
-	chain tftp://${file-host}/Boot/pxeboot.n12 || goto error
+	<#wrapcmd chain tftp://${file-host}/Boot/pxeboot.n12>
 
