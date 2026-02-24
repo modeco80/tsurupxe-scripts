@@ -8,7 +8,6 @@
 	<#wrapcmd initrd ${file-protocol}://${file-host}/#1/boot/boot.sdi boot.sdi>
 	<#wrapcmd initrd ${file-protocol}://${file-host}/#1/boot.wim boot.wim>
 	<#wrapcmd boot>
-	goto error
 >
 
 :winpe
