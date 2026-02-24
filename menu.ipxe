@@ -2,9 +2,7 @@
 <#menu Fucker Google PXE Menu|Power By Fucker Google Technologies>
 	<#menuitem debian|Debian Trixie Live>
 	<#menuitem mt86|Memtest86+ v8.00>
-	<#menuitem winpe|Windows 7 VietNaM PE>
-	<#menuitem winpe_old|Windows 10 Ghost PE (sucks they ripped out netextreme dont use it)>
-	<#menuitem winpe_vista|Windows Vista SP1 PE>
+	<#menuitem winpe-menu|Windows PE Menu>
 	<#menuitem shell|Shell>
 	<#menuitem reboot|Eboot Nowr>
 <#endmenu>
@@ -21,4 +19,4 @@
 % OS boot labels which are used by the menu
 <#include "os/debian.ipxe">
 <#include "os/memtest86.ipxe">
-<#include "os/winpe.ipxe">
+<#include "os/winpe-menu.ipxe">

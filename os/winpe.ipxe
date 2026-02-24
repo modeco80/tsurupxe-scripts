@@ -10,10 +10,10 @@
 	<#wrapcmd boot>
 >
 
-:winpe
+:ghostpe
 <#winpe_wimboot_target ghostpe>
 
-:winpe_old
+:ghostpe_old
 <#winpe_wimboot_target ghostpeold>
 
 :winpe_vista

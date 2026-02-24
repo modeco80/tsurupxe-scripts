@@ -25,3 +25,9 @@
 	choose --timeout ${menu-timeout} --default <#menu_default> selected-item
 	goto ${selected-item}
 >
+
+% End a submenu.
+<#define endsubmenu|
+	<#menuitem start|Back to Main Manu>
+	<#endmenu>
+>
