@@ -13,7 +13,7 @@ copy: boot.ipxe
 	cp $< $(DESTDIR)/$<
 
 # targets/dependencies
-boot.ipxe: index.ipxe config.ipxe utils.ipxe menu.ipxe os/debian.ipxe os/memtest86.ipxe os/winpe-menu.ipxe os/winpe.ipxe
+boot.ipxe: index.ipxe config.ipxe utils.ipxe menu.ipxe os/debian.ipxe os/memtest86.ipxe os/winpe-menu.ipxe
 	gpp -H $< > $@
 
 

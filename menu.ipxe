@@ -1,20 +1,35 @@
-<#define menu_default|debian>
-<#menu Fucker Google PXE Menu|Power By Fucker Google Technologies>
-	<#menuitem debian|Debian Trixie Live>
-	<#menuitem mt86|Memtest86+ v8.00>
-	<#menuitem winpe-menu|Windows PE Menu>
-	<#menuitem shell|Shell>
-	<#menuitem reboot|Eboot Nowr>
-<#endmenu>
+% The main menu!
+<#label start>
+	<#define menu_default|debian>
+	<#menu Walcome To Fucker Google PXE|Power By Fucker Google Retap Penguin Technologies>
+		<#section Operation Sytems>
+			<#menuitem debian|Debian Trixie Live>
+		<#endsection>
 
-:shell
+		<#section Utilities>
+			<#menuitem winpe-menu|Windows PE Menu>
+			<#menuitem mt86|Memtest86+ v8.00>
+		<#endsection>
+
+		<#section iPXE Tools>
+			<#menuitem shell|iPXE Shell>
+			<#menuitem reboot|Eboot Nowr>
+		<#endsection>
+	<#endmenu>
+
+<#menuaction shell>
 	shell
+
+<#menuaction reboot>
+	reboot
 
 % Error "handling".
 :error
 	echo FUCK!!!!! There's Are Big Problems! You Need To Looking At Them!
 	prompt Press The Any Key To Continuatoin...
-	goto start
+	# The error-rewind-to variable is set by the label macro and points
+	# to where we should rewind back to in case of error.
+	goto ${error-rewind-to}
 
 % OS boot labels which are used by the menu
 <#include "os/debian.ipxe">

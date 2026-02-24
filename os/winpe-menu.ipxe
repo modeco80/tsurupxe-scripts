@@ -1,10 +1,37 @@
+% This macro defines a WinPE target which boots via the
+% Etherboot Wimboot program. This is much more flexible then
+% the WDS PXE loader, since it can load from any protocol iPXE supports.
+<#define winpe_wimboot_target|
+	<#wrapcmd kernel ${file-protocol}://${file-host}/utils/wimboot>
+	<#wrapcmd initrd ${file-protocol}://${file-host}/#1/bootmgr bootmgr>
+	<#wrapcmd initrd ${file-protocol}://${file-host}/#1/boot/BCD bcd>
+	<#wrapcmd initrd ${file-protocol}://${file-host}/#1/boot/boot.sdi boot.sdi>
+	<#wrapcmd initrd ${file-protocol}://${file-host}/#1/boot.wim boot.wim>
+	<#wrapcmd boot>
+>
 
-:winpe-menu
-<#define menu_default|ghostpe>
-<#menu Windows PE Menu|Pick Your Poison Of Broken Operation System>
-	<#menuitem ghostpe|Windows 7 VietNaM PE>
-	<#menuitem ghostpe_old|Windows 10 Ghost PE (sucks they ripped out netextreme dont use it)>
-	<#menuitem winpe_vista|Windows Vista SP1 PE>
-<#endsubmenu>
+<#menuaction2 winpe-menu>
+	<#define menu_default|ghostpe>
+	<#define menu_return|start>
+	<#menu Windows PE Menu|Pick Your Poison Of Broken Operation System>
+		<#menuitem ghostpe|Windows 7 PE>
+		<#menuitem ghostpe_old|Windows 10 Ghost PE (sucks they ripped out netextreme dont use it)>
+		<#menuitem winpe_vista|Windows Vista SP1 PE>
+	<#endmenu>
 
-<#include "winpe.ipxe">
+% Boot entries
+<#menuaction ghostpe>
+	<#winpe_wimboot_target ghostpe>
+
+<#menuaction ghostpe_old>
+	<#winpe_wimboot_target ghostpeold>
+
+<#menuaction winpe_vista>
+% probably should set next-server to file-host, since
+%	that's what the Windows PXE boot uses to looks for resources.
+%
+%	Note that this is hardcoded to TFTP because that's what the PXE boot
+%	wants anyways, so we have no real choice but to use tftp... Sucks.
+%	I hate WDS
+	<#wrapcmd chain tftp://${file-host}/Boot/pxeboot.n12>
+

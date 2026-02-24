@@ -7,27 +7,101 @@
 % but for now, this works.
 <#define wrapcmd|#1 || goto error>
 
+% This macro creates a label which sets the error-rewind-to
+% to itself. Handy wrapper.
+<#define label|
+:#1
+set error-rewind-to #1
+>
+
+% == experimental abominations dont use ==
+
+% These macros fake functions in iPXE. Natively,
+% iPXE only has labels, but we can use labels and
+% variables to fake function calls/returns.
+%
+% Honestly, this was only a fun experiment. I don't
+% expect I'll ever actually use this.
+<#define _fn_retty_counter|1>
+<#define call|
+	set return-to return-<#_fn_retty_counter>
+	goto #1
+	:return-<#_fn_retty_counter>
+	<#defeval _fn_retty_counter|<#eval <#_fn_retty_counter>+1>>
+>
+
+<#define call1|
+	set arg1 #2
+	<#call #1>
+>
+
+<#define return|
+	<#ifneq #1|>
+		set return-value #1
+	<#endif>
+	goto ${return-to}
+>
+
 % == MENU UTILITIES ==
 
 % Begins a menu.
 <#define menu|
 	menu #1
 	item --gap #2
+	item --gap
 >
 
 % Defines a menu item. The first argument is the label to go to,
 % and the second argument is the name of the choice itself.
 <#define menuitem|item #1 #2>
 
-% Ends the menu declaration by wiring up the required machinery
-% to make the menu selection/label logic actually work.
-<#define endmenu|
-	choose --timeout ${menu-timeout} --default <#menu_default> selected-item
-	goto ${selected-item}
+<#define menuaction|:menu-action-#1>
+
+
+<#define menuaction2|:menu-action-#1
+	set error-rewind-to menu-action-#1
 >
 
-% End a submenu.
-<#define endsubmenu|
-	<#menuitem start|Back to Main Manu>
-	<#endmenu>
+<#define gapitem|item --gap #1>
+
+<#define section|
+	<#gapitem #1>
+>
+
+<#define endsection|
+	<#gapitem>
+>
+
+% Ends the menu declaration by wiring up the required machinery
+% to make the menu selection/label logic actually work, and for
+% submenus adding the item which allows you to return back to the
+% parent menu that entered the submenu.
+<#define endmenu|
+	<#ifdef menu_return>
+		% If menu_return is defined then this is logically a submenu
+		% of some other menu, so we have to create a menu item to
+		% return back to said menu.
+		<#define _menu_timeout|${submenu-timeout}>
+
+		<#gapitem>
+		<#gapitem>
+
+		% If the name of the return label is "start", then we are going
+		% back to the main menu.
+		<#ifeq <#menu_return>|start>
+			<#menuitem <#menu_return>|Back to Main Menu...>
+		<#else>
+			<#menuitem <#menu_return>|Back to Previous Menu...>
+		<#endif>
+	<#else>
+		<#define _menu_timeout|${menu-timeout}>
+	<#endif>
+
+	choose --timeout <#_menu_timeout> --default <#menu_default> selected-item
+	goto menu-action-${selected-item}
+
+	% Undef defines that menu/submenu or the user gave.
+	<#undef _menu_timeout>
+	<#undef menu_default>
+	<#undef menu_return>
 >
