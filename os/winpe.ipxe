@@ -10,15 +10,6 @@
 	<#wrapcmd boot>
 >
 
-<#menuaction2 winpe-menu>
-	<#define menu_default|ghostpe>
-	<#define menu_return|main-menu>
-	<#menu <#pxe_name> Windows PE Menu|choose you're broken operating system fighter today>
-		<#menuitem ghostpe|Windows 7 PE>
-		<#menuitem ghostpe_old|Windows 10 Ghost PE (sucks they ripped out netextreme dont use it)>
-		<#menuitem winpe_vista|Windows Vista SP1 PE>
-	<#endmenu>
-
 % Boot entries
 <#menuaction ghostpe>
 	<#winpe_wimboot_target ghostpe>
@@ -34,4 +25,3 @@
 %	wants anyways, so we have no real choice but to use tftp... Sucks.
 %	I hate WDS
 	<#wrapcmd chain tftp://${file-host}/Boot/pxeboot.n12>
-

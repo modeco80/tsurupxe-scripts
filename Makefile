@@ -14,7 +14,7 @@ copy: boot.ipxe
 
 # targets/dependencies
 
-boot.ipxe: index.ipxe config.ipxe utils.ipxe main-menu.ipxe os/debian.ipxe os/memtest86.ipxe os/winpe-menu.ipxe
+boot.ipxe: index.ipxe config.ipxe utils.ipxe menus/main-menu.ipxe menus/winpe-menu.ipxe os/debian.ipxe os/memtest86.ipxe os/winpe.ipxe
 	gpp -H $< | awk '{$$1=$$1};1' | sed '/^$$/d' > $@
 
 

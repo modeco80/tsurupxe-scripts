@@ -19,9 +19,11 @@ prompt --timeout 10000 Press any key within 10 seconds to enter the main menu...
 goto main-menu
 
 <#include "utils.ipxe">
-<#include "main-menu.ipxe">
+% Menus
+<#include "menus/main-menu.ipxe">
+<#include "menus/winpe-menu.ipxe">
 
 % OS boot labels which are used by the menu
 <#include "os/debian.ipxe">
 <#include "os/memtest86.ipxe">
-<#include "os/winpe-menu.ipxe">
+<#include "os/winpe.ipxe">
