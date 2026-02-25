@@ -34,22 +34,29 @@ set error-rewind-to #1
 % expect I'll ever actually use this.
 <#define _fn_retty_counter|1>
 <#define call|
-	set return-to return-<#_fn_retty_counter>
+	set fncall-return-to return-<#_fn_retty_counter>
 	goto #1
 	:return-<#_fn_retty_counter>
+	clear fncall-return-to
 	<#defeval _fn_retty_counter|<#eval <#_fn_retty_counter>+1>>
 >
 
 <#define call1|
-	set arg1 #2
+	set fncall-arg1 #2
 	<#call #1>
+>
+
+<#define goto1|
+	set fncall-arg1 #2
+	goto #1
 >
 
 <#define return|
 	<#ifneq #1|>
 		set return-value #1
 	<#endif>
-	goto ${return-to}
+	clear fncall-arg1
+	goto ${fncall-return-to}
 >
 
 % == MENU UTILITIES ==

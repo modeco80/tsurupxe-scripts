@@ -1,21 +1,21 @@
-% This macro defines a WinPE target which boots via the
-% Etherboot Wimboot program. This is much more flexible then
-% the WDS PXE loader, since it can load from any protocol iPXE supports.
-<#define winpe_wimboot_target|
-	<#wrapcmd kernel ${file-protocol}://${file-host}/utils/wimboot>
-	<#wrapcmd initrd ${file-protocol}://${file-host}/#1/bootmgr bootmgr>
-	<#wrapcmd initrd ${file-protocol}://${file-host}/#1/boot/BCD bcd>
-	<#wrapcmd initrd ${file-protocol}://${file-host}/#1/boot/boot.sdi boot.sdi>
-	<#wrapcmd initrd ${file-protocol}://${file-host}/#1/boot.wim boot.wim>
+% This label/"function" is a common source of the commands needed to boot
+% a WinPE target which boots via the Etherboot Wimboot program.
+% Wimboot is much more flexible than the WDS PXE loader, since
+% it can load from any protocol that iPXE supports.
+:wimboot_common
+    <#wrapcmd kernel ${file-protocol}://${file-host}/utils/wimboot>
+	<#wrapcmd initrd ${file-protocol}://${file-host}/${fncall-arg1}/bootmgr bootmgr>
+	<#wrapcmd initrd ${file-protocol}://${file-host}/${fncall-arg1}/boot/BCD bcd>
+	<#wrapcmd initrd ${file-protocol}://${file-host}/${fncall-arg1}/boot/boot.sdi boot.sdi>
+	<#wrapcmd initrd ${file-protocol}://${file-host}/${fncall-arg1}/boot.wim boot.wim>
 	<#wrapcmd boot>
->
 
 % Boot entries
 <#menuaction ghostpe>
-	<#winpe_wimboot_target ghostpe>
+	<#goto1 wimboot_common|ghostpe>
 
 <#menuaction ghostpe_old>
-	<#winpe_wimboot_target ghostpeold>
+	<#goto1 wimboot_common|ghostpeold>
 
 <#menuaction winpe_vista>
 % probably should set next-server to file-host, since
