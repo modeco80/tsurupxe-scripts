@@ -11,13 +11,13 @@
 	<#wrapcmd boot>
 
 % Boot entries
-<#menuaction ghostpe>
+<#menuaction os-ghostpe>
 	<#goto1 wimboot_common|ghostpe>
 
-<#menuaction ghostpe_old>
+<#menuaction os-ghostpe_old>
 	<#goto1 wimboot_common|ghostpeold>
 
-<#menuaction winpe_vista>
+<#menuaction os-winpe_vista>
 % probably should set next-server to file-host, since
 %	that's what the Windows PXE boot uses to looks for resources.
 %

@@ -72,9 +72,13 @@ set error-rewind-to #1
 % and the second argument is the name of the choice itself.
 <#define menuitem|item #1 #2>
 
+% Defines a menu action. Mostly for self-documentation & maybe
+% ease of use.
 <#define menuaction|:#1>
 
-<#define menuaction2|:#1
+% Defines a menu action which sets error-rewind-to to itself.
+% Really only useful for submenus.
+<#define submenuaction|:#1
 	set error-rewind-to #1
 >
 

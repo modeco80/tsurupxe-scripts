@@ -1,3 +1,3 @@
-<#menuaction mt86>
+<#menuaction util-mt86>
 	<#wrapcmd kernel ${file-protocol}://${file-host}/mt86/mt86p_800_x86_64>
 	<#wrapcmd boot>

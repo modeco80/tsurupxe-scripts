@@ -2,13 +2,13 @@
 <#label main-menu>
 	<#define menu_default|debian>
 	<#menu <#pxe_name> Main Menu|Power By Fucker Google Retap Penguin Technologies>
-		<#section Operation Sytems>
-			<#menuitem debian|Debian Trixie Live>
+		<#section Live OSes>
+			<#menuitem os-debian13|Debian Trixie Live>
+			<#menuitem winpe-menu|Windows PE Menu>
 		<#endsection>
 
 		<#section Utilities>
-			<#menuitem winpe-menu|Windows PE Menu>
-			<#menuitem mt86|Memtest86+ v8.00>
+			<#menuitem util-mt86|Memtest86+ v8.00>
 		<#endsection>
 
 		<#section iPXE Tools>
