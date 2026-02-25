@@ -14,6 +14,16 @@
 set error-rewind-to #1
 >
 
+% Error "handling". Whenever an error is detectected, or with the wrapcmd macro,
+% this label is reached to tell the user.
+%
+% The error-rewind-to variable is set by the label macro and points
+% to where we should rewind back to in case of error.
+:error
+	echo FUCK!!!!! There's Are Big Problems! You Need To Looking At Them!
+	prompt Press The Any Key To Continuatoin...
+	goto ${error-rewind-to}
+
 % == experimental abominations dont use ==
 
 % These macros fake functions in iPXE. Natively,
@@ -55,11 +65,10 @@ set error-rewind-to #1
 % and the second argument is the name of the choice itself.
 <#define menuitem|item #1 #2>
 
-<#define menuaction|:menu-action-#1>
+<#define menuaction|:#1>
 
-
-<#define menuaction2|:menu-action-#1
-	set error-rewind-to menu-action-#1
+<#define menuaction2|:#1
+	set error-rewind-to #1
 >
 
 <#define gapitem|item --gap #1>
@@ -86,9 +95,7 @@ set error-rewind-to #1
 		<#gapitem>
 		<#gapitem>
 
-		% If the name of the return label is "start", then we are going
-		% back to the main menu.
-		<#ifeq <#menu_return>|start>
+		<#ifeq <#menu_return>|main-menu>
 			<#menuitem <#menu_return>|Back to Main Menu...>
 		<#else>
 			<#menuitem <#menu_return>|Back to Previous Menu...>
@@ -98,7 +105,7 @@ set error-rewind-to #1
 	<#endif>
 
 	choose --timeout <#_menu_timeout> --default <#menu_default> selected-item
-	goto menu-action-${selected-item}
+	goto ${selected-item}
 
 	% Undef defines that menu/submenu or the user gave.
 	<#undef _menu_timeout>

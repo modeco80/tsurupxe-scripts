@@ -1,7 +1,17 @@
+% == MENU CONFIGURATION ==
+
+% The name of the PXE.
+<#define pxe_name|TsuruPXE>
+
 % The default menu timeouts.
 set menu-timeout 30000
 set submenu-timeout 15000
+
+% == FILE HOST CONFIGURATION ==
+
 % The protocol to use for files.
 set file-protocol http
+
 % The name/ip of the host to use for files.
 set file-host sakura.ltsuru.net
+

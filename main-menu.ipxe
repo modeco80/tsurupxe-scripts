@@ -1,0 +1,26 @@
+% The main menu!
+<#label main-menu>
+	<#define menu_default|debian>
+	<#menu <#pxe_name> Main Menu|Power By Fucker Google Retap Penguin Technologies>
+		<#section Operation Sytems>
+			<#menuitem debian|Debian Trixie Live>
+		<#endsection>
+
+		<#section Utilities>
+			<#menuitem winpe-menu|Windows PE Menu>
+			<#menuitem mt86|Memtest86+ v8.00>
+		<#endsection>
+
+		<#section iPXE Tools>
+			<#menuitem mainmenu-shell|iPXE Shell>
+			<#menuitem mainmenu-reboot|Eboot Nowr>
+		<#endsection>
+	<#endmenu>
+
+<#menuaction mainmenu-shell>
+	shell
+
+<#menuaction mainmenu-reboot>
+	reboot
+
+

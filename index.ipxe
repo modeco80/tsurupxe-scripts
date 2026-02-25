@@ -11,7 +11,17 @@
 # Modifying it will risk losing all changes made to it.
 # WARNING WARNING WARNING WARNING WARNING WARNING
 
-% Include all the pieces
 <#include "config.ipxe">
+
+:start
+echo Welcome to <#pxe_name>!
+prompt --timeout 10000 Press any key within 10 seconds to enter the main menu... || exit
+goto main-menu
+
 <#include "utils.ipxe">
-<#include "menu.ipxe">
+<#include "main-menu.ipxe">
+
+% OS boot labels which are used by the menu
+<#include "os/debian.ipxe">
+<#include "os/memtest86.ipxe">
+<#include "os/winpe-menu.ipxe">
