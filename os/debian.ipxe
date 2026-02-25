@@ -1,4 +1,4 @@
 <#menuaction os-debian13>
-	<#wrapcmd kernel ${file-protocol}://${file-host}/debian/vmlinuz boot=live components fetch=http://${file-host}/debian/filesystem.squashfs>
-	<#wrapcmd initrd ${file-protocol}://${file-host}/debian/initrd.img>
+	<#wrapcmd kernel ${file-protocol}://${file-host}/os/debian/vmlinuz boot=live components fetch=http://${file-host}/os/debian/filesystem.squashfs>
+	<#wrapcmd initrd ${file-protocol}://${file-host}/os/debian/initrd.img>
 	<#wrapcmd boot>

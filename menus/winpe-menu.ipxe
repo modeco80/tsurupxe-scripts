@@ -4,6 +4,7 @@
 	<#menu <#pxe_name> Windows PE Menu|choose you're broken operating system fighter today>
 		<#menuitem os-ghostpe|Windows 7 PE>
 		<#menuitem os-ghostpe_old|Windows 10 Ghost PE (sucks they ripped out netextreme dont use it)>
-		<#menuitem os-winpe_vista|Windows Vista SP1 PE>
+		<#menuitem os-winpe_vista-x64|Windows Vista SP1 PE (x64)>
+		<#menuitem os-winpe_vista-x86|Windows Vista SP1 PE (x86)>
 	<#endmenu>
 

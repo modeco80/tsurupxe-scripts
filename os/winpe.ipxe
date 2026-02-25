@@ -4,10 +4,10 @@
 % it can load from any protocol that iPXE supports.
 :wimboot_common
     <#wrapcmd kernel ${file-protocol}://${file-host}/utils/wimboot>
-	<#wrapcmd initrd ${file-protocol}://${file-host}/${fncall-arg1}/bootmgr bootmgr>
-	<#wrapcmd initrd ${file-protocol}://${file-host}/${fncall-arg1}/boot/BCD bcd>
-	<#wrapcmd initrd ${file-protocol}://${file-host}/${fncall-arg1}/boot/boot.sdi boot.sdi>
-	<#wrapcmd initrd ${file-protocol}://${file-host}/${fncall-arg1}/boot.wim boot.wim>
+	<#wrapcmd initrd ${file-protocol}://${file-host}/os/winpe/${fncall-arg1}/bootmgr bootmgr>
+	<#wrapcmd initrd ${file-protocol}://${file-host}/os/winpe/${fncall-arg1}/boot/BCD bcd>
+	<#wrapcmd initrd ${file-protocol}://${file-host}/os/winpe/${fncall-arg1}/boot/boot.sdi boot.sdi>
+	<#wrapcmd initrd ${file-protocol}://${file-host}/os/winpe/${fncall-arg1}/boot.wim boot.wim>
 	<#wrapcmd boot>
 
 % Boot entries
@@ -17,11 +17,8 @@
 <#menuaction os-ghostpe_old>
 	<#goto1 wimboot_common|ghostpeold>
 
-<#menuaction os-winpe_vista>
-% probably should set next-server to file-host, since
-%	that's what the Windows PXE boot uses to looks for resources.
-%
-%	Note that this is hardcoded to TFTP because that's what the PXE boot
-%	wants anyways, so we have no real choice but to use tftp... Sucks.
-%	I hate WDS
-	<#wrapcmd chain tftp://${file-host}/Boot/pxeboot.n12>
+<#menuaction os-winpe_vista-x86>
+	<#goto1 wimboot_common|vistape_x86>
+
+<#menuaction os-winpe_vista-x64>
+	<#goto1 wimboot_common|vistape_x64>
