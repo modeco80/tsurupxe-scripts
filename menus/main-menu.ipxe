@@ -4,7 +4,7 @@
 	<#menu <#pxe_name> Main Menu|Power By Fucker Google Retap Penguin Technologies>
 		<#section Live OSes>
 			<#menuitem os-debian13|Debian Trixie Live>
-			<#menuitem winpe-menu|Windows PE Menu>
+			<#menuitem winpe-menu|Windows PE>
 		<#endsection>
 
 		<#section Utilities>
