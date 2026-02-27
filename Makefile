@@ -4,6 +4,18 @@
 
 DESTDIR := /mnt/hdd/tftp
 
+CHUNKS := \
+	config.ipxe \
+	utils.ipxe \
+	index.ipxe \
+	menus/main-menu.ipxe \
+	menus/winpe-menu.ipxe \
+	os/debian.ipxe \
+	os/memtest86.ipxe \
+	os/winpe.ipxe
+
+
+
 all: boot.ipxe
 
 clean:
@@ -14,7 +26,7 @@ copy: boot.ipxe
 
 # targets/dependencies
 
-boot.ipxe: index.ipxe config.ipxe utils.ipxe menus/main-menu.ipxe menus/winpe-menu.ipxe os/debian.ipxe os/memtest86.ipxe os/winpe.ipxe
+boot.ipxe: $(CHUNKS)
 	gpp -H $< | awk '{$$1=$$1};1' | sed '/^$$/d' > $@
 
 
